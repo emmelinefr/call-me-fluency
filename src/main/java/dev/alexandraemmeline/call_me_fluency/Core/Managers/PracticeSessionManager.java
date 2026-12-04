@@ -89,7 +89,7 @@ public class PracticeSessionManager {
                         }
 
                         markPracticeSessionAsRingingUseCase.execute(session.getId());
-                        // Phase 2: this is where the notification to the user (WebSocket) comes in
+
                     } catch (PracticeSessionNotFoundException ex) {
                         // Session was already processed or no longer exists. Continue with the remaining sessions.
                     }

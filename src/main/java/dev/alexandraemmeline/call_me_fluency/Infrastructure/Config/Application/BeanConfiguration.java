@@ -115,8 +115,8 @@ public class BeanConfiguration {
     }
 
     @Bean
-    public MarkPracticeSessionAsRingingUseCase markPracticeSessionAsRingingUseCse(PracticeSessionRepositoryGateway practiceSessionRepositoryGateway) {
-        return new MarkPracticeSessionAsRingingUseCaseImpl(practiceSessionRepositoryGateway);
+    public MarkPracticeSessionAsRingingUseCase markPracticeSessionAsRingingUseCse(PracticeSessionRepositoryGateway practiceSessionRepositoryGateway, NotificationGateway notificationGateway) {
+        return new MarkPracticeSessionAsRingingUseCaseImpl(practiceSessionRepositoryGateway, notificationGateway);
     }
 
     @Bean
