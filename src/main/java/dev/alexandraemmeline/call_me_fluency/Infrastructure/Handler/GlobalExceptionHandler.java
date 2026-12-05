@@ -2,6 +2,7 @@ package dev.alexandraemmeline.call_me_fluency.Infrastructure.Handler;
 
 import dev.alexandraemmeline.call_me_fluency.Core.Exceptions.*;
 import dev.alexandraemmeline.call_me_fluency.Infrastructure.Exceptions.RoleNotFoundException;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.AccessDeniedException;
@@ -12,7 +13,24 @@ import java.time.LocalDateTime;
 import java.util.List;
 
 @RestControllerAdvice
+@Slf4j
 public class GlobalExceptionHandler {
+
+    //UNEXPECTED EXCEPTIONS
+    @ExceptionHandler(Exception.class)
+    public ResponseEntity<ErrorResponse> handleUnexpectedException(Exception ex) {
+        log.error("Unexpected application error ", ex);
+
+        ErrorResponse response = new ErrorResponse(
+                false,
+                "An unexpected error ocurred.",
+                List.of("Internal server error"),
+                LocalDateTime.now()
+        );
+
+        return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                .body(response);
+    }
 
     @ExceptionHandler(DomainException.class)
     public ResponseEntity<ErrorResponse> DomainException (DomainException ex) {
