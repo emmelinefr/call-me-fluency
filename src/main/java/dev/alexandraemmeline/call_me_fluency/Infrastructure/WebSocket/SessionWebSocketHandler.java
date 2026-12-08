@@ -44,4 +44,10 @@ public class SessionWebSocketHandler extends TextWebSocketHandler {
     }
 
 
+    @Override
+    public void handleTransportError(WebSocketSession session, Throwable exception) {
+        log.error("WebSocket transport error. Session ID: {}", session.getId(), exception);
+    }
+
+
 }
