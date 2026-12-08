@@ -2,6 +2,7 @@ package dev.alexandraemmeline.call_me_fluency.Infrastructure.Controllers;
 
 import dev.alexandraemmeline.call_me_fluency.Core.Domains.PracticeSessionDomain;
 import dev.alexandraemmeline.call_me_fluency.Core.Domains.UserDomain;
+import dev.alexandraemmeline.call_me_fluency.Core.UseCases.PracticeSession.FindPracticeSessionByIdUseCase;
 import dev.alexandraemmeline.call_me_fluency.Core.UseCases.PracticeSession.ListPracticeSessionsUseCase;
 import dev.alexandraemmeline.call_me_fluency.Core.UseCases.User.FindUserByEmailUseCase;
 import dev.alexandraemmeline.call_me_fluency.Infrastructure.DTOs.PracticeSession.PracticeSessionResponse;
@@ -26,6 +27,7 @@ import java.util.stream.Collectors;
 public class PracticeSessionController {
 
     private final ListPracticeSessionsUseCase listPracticeSessionsUseCase;
+    private final FindPracticeSessionByIdUseCase findPracticeSessionByIdUseCase;
     private final FindUserByEmailUseCase findUserByEmailUseCase;
     private final PracticeSessionMapper practiceSessionMapper;
 
@@ -47,6 +49,25 @@ public class PracticeSessionController {
                 true,
                 "Practice sessions listed successfully.",
                 practiceSessionResponsesSet,
+                LocalDateTime.now()
+        );
+
+        return ResponseEntity.ok(response);
+
+    }
+
+
+    @GetMapping("/{sessionId}")
+    public ResponseEntity<SuccessResponse<PracticeSessionResponse>> findById(@PathVariable Long sessionId) {
+
+        PracticeSessionDomain practiceSession = findPracticeSessionByIdUseCase.execute(sessionId);
+
+        PracticeSessionResponse practiceSessionResponse = practiceSessionMapper.toResponse(practiceSession);
+
+        SuccessResponse<PracticeSessionResponse> response = new SuccessResponse<>(
+                true,
+                "Practice session succesfully found.",
+                practiceSessionResponse,
                 LocalDateTime.now()
         );
 
