@@ -57,7 +57,7 @@ public class PracticeSessionController {
     }
 
 
-    @GetMapping("/{sessionId}")
+    @PreAuthorize("@findPracticeSessionByIdUseCase.execute(#sessionId).user.email == authentication.name")    @GetMapping("/{sessionId}")
     public ResponseEntity<SuccessResponse<PracticeSessionResponse>> findById(@PathVariable Long sessionId) {
 
         PracticeSessionDomain practiceSession = findPracticeSessionByIdUseCase.execute(sessionId);
