@@ -41,7 +41,6 @@ public class PracticeScheduleController {
     private final DeletePracticeScheduleUseCase deletePracticeScheduleUseCase;
 
     @PreAuthorize("isAuthenticated()")
-    @Transactional
     @PostMapping
     public ResponseEntity<SuccessResponse<PracticeScheduleResponse>> create(@Valid @RequestBody CreatePracticeScheduleRequest createPracticeScheduleRequest, Authentication authentication) {
 
@@ -107,7 +106,6 @@ public class PracticeScheduleController {
     }
 
     @PreAuthorize("isAuthenticated()")
-    @Transactional
     @PatchMapping
     public ResponseEntity<SuccessResponse<PracticeScheduleResponse>> updateMySchedule(@Valid @RequestBody UpdatePracticeScheduleRequest updatePracticeScheduleRequest, Authentication authentication) {
 
@@ -151,7 +149,7 @@ public class PracticeScheduleController {
 
     @PreAuthorize("hasRole('ADMIN')")
     @PatchMapping("/users/{userId}")
-    public ResponseEntity<SuccessResponse<PracticeScheduleResponse>> updateUserSchedule(@Valid @PathVariable Long userId, @RequestBody UpdatePracticeScheduleRequest updatePracticeScheduleRequest) {
+    public ResponseEntity<SuccessResponse<PracticeScheduleResponse>> updateUserSchedule(@PathVariable Long userId, @Valid @RequestBody UpdatePracticeScheduleRequest updatePracticeScheduleRequest) {
 
         Set<PracticeDayDomain> daysToAdd =
                 updatePracticeScheduleRequest.practiceDaysToAdd()
